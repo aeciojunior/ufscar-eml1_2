@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+venv/
+
+# Artefato do modelo (gerado localmente pelo notebook)
+models/model.pkl
+models/*.png
+
+# Jupyter
+.ipynb_checkpoints/
+notebook/.ipynb_checkpoints/
+
+# Docker
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db

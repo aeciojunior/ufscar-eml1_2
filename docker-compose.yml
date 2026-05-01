@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  cancer-api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: cancer-detection-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Monta o diretório local de modelos no container
+      - ./models:/app/models:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
